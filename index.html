@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ranjeet Kumar — Android Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #132040;
+    --navy-light: #1E3160;
+    --accent: #2563EB;
+    --accent-light: #3B82F6;
+    --accent-glow: rgba(37,99,235,0.15);
+    --gold: #F59E0B;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --text-dim: #64748B;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent-light); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 6px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent-light) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    z-index: 1;
+  }
+
+  .hero-content { max-width: 680px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(37,99,235,0.3);
+    color: var(--accent-light);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  h1 span { color: var(--accent-light); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--card-border);
+    flex-wrap: wrap;
+  }
+
+  .stat-item { }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-number span { color: var(--accent-light); }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    height: 320px;
+    opacity: 0.12;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 5%;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 540px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .highlight-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .highlight-card:hover { border-color: rgba(37,99,235,0.3); }
+
+  .highlight-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(37,99,235,0.25);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .highlight-info h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .highlight-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* SKILLS */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-category:hover {
+    border-color: rgba(37,99,235,0.3);
+    transform: translateY(-3px);
+  }
+
+  .skill-category h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.82rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid var(--card-border);
+    background: rgba(255,255,255,0.03);
+    color: var(--text-muted);
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .skill-tag:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 6px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.25);
+  }
+
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .timeline-company {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+  }
+
+  .timeline-period {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    padding: 0.15rem 0.7rem;
+    border: 1px solid var(--card-border);
+    border-radius: 100px;
+  }
+
+  .timeline-item h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-item p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .timeline-tag {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+    background: var(--accent-glow);
+    color: var(--accent-light);
+    border: 1px solid rgba(37,99,235,0.2);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(37,99,235,0.3);
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .project-icon {
+    width: 46px; height: 46px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(37,99,235,0.25);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .project-links { display: flex; gap: 0.5rem; }
+
+  .project-link {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .project-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .project-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+
+  .project-tag {
+    font-size: 0.74rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    color: var(--text-dim);
+    border: 1px solid var(--card-border);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .contact-info p {
+    color: var(--text-muted);
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+
+  .contact-link-item:hover { border-color: rgba(37,99,235,0.35); }
+
+  .contact-link-icon {
+    width: 38px; height: 38px;
+    background: var(--accent-glow);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-link-info small {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-link-info span { font-size: 0.92rem; }
+
+  /* CONTACT FORM */
+  .contact-form {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--text-dim);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--card-border);
+    padding: 2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+  }
+
+  footer p { font-size: 0.85rem; color: var(--text-dim); }
+
+  footer span { color: var(--text-muted); }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 0 5%;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ranjeet<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Available for new opportunities</div>
+    <h1>Ranjeet Kumar<br><span>Android Developer</span></h1>
+    <p class="hero-sub">8+ years crafting high-performance Android applications. Specialised in Kotlin, Jetpack Compose, and clean architecture patterns that scale.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">8<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30<span>+</span></div>
+        <div class="stat-label">Apps Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10<span>M+</span></div>
+        <div class="stat-label">Users Reached</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15<span>+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-title">Passionate about building<br>great Android experiences</div>
+      <p>I'm Ranjeet Kumar, a Senior Android Developer based in India with over 8 years of hands-on experience building robust, scalable, and user-centric Android applications across diverse industries including fintech, e-commerce, and health tech.</p>
+      <p>I thrive at the intersection of clean code and exceptional UX — I believe the best apps are ones users don't even think about because everything just works. My approach combines modern Android development practices with a deep understanding of mobile user behaviour.</p>
+      <p>When I'm not writing Kotlin, I'm mentoring junior developers, contributing to open-source projects, and staying ahead of the ever-evolving Android ecosystem.</p>
+      <br/>
+      <a href="#contact" class="btn-primary">Download Resume</a>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon">⚡</div>
+        <div class="highlight-info">
+          <h4>Performance-first mindset</h4>
+          <p>Optimised apps for speed, memory, and battery efficiency across thousands of device configurations.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🏗</div>
+        <div class="highlight-info">
+          <h4>Clean architecture advocate</h4>
+          <p>Strong proponent of MVVM, MVI, Clean Architecture and SOLID principles in every project.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🤝</div>
+        <div class="highlight-info">
+          <h4>Team player & mentor</h4>
+          <p>Experienced in leading Android teams, conducting code reviews, and mentoring junior developers.</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🚀</div>
+        <div class="highlight-info">
+          <h4>End-to-end delivery</h4>
+          <p>From architecture design to Play Store deployment — I own the full lifecycle of mobile products.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Expertise</div>
+  <div class="section-title">Skills & Technologies</div>
+  <p class="section-desc">A comprehensive toolkit built over 8 years of professional Android development.</p>
+
+  <div class="skills-wrapper">
+    <div class="skill-category">
+      <h3>Core Languages</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Kotlin</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">XML</span>
+        <span class="skill-tag">C++</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Android Frameworks</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Jetpack Compose</span>
+        <span class="skill-tag">Android SDK</span>
+        <span class="skill-tag">Material Design 3</span>
+        <span class="skill-tag">View Binding</span>
+        <span class="skill-tag">DataBinding</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Architecture & Patterns</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">MVVM</span>
+        <span class="skill-tag">MVI</span>
+        <span class="skill-tag">Clean Architecture</span>
+        <span class="skill-tag">Repository Pattern</span>
+        <span class="skill-tag">SOLID</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Jetpack Components</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Room</span>
+        <span class="skill-tag">LiveData</span>
+        <span class="skill-tag">ViewModel</span>
+        <span class="skill-tag">Navigation</span>
+        <span class="skill-tag">WorkManager</span>
+        <span class="skill-tag">Paging 3</span>
+        <span class="skill-tag">DataStore</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Networking & Async</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Retrofit</span>
+        <span class="skill-tag">OkHttp</span>
+        <span class="skill-tag">Coroutines</span>
+        <span class="skill-tag">Flow</span>
+        <span class="skill-tag">RxJava</span>
+        <span class="skill-tag">GraphQL</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Tools & DevOps</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Firebase</span>
+        <span class="skill-tag">Gradle</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">Fastlane</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Testing</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">JUnit</span>
+        <span class="skill-tag">Espresso</span>
+        <span class="skill-tag">Mockito</span>
+        <span class="skill-tag">Robolectric</span>
+        <span class="skill-tag">TDD</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>DI & Others</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Hilt</span>
+        <span class="skill-tag">Dagger 2</span>
+        <span class="skill-tag">Koin</span>
+        <span class="skill-tag">Glide</span>
+        <span class="skill-tag">Coil</span>
+        <span class="skill-tag">Lottie</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work History</div>
+  <div class="section-title">Professional Experience</div>
+  <p class="section-desc">8+ years of building products at startups and enterprises.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-company">Tech Company Pvt. Ltd.</span>
+        <span class="timeline-period">2022 – Present</span>
+      </div>
+      <h3>Senior Android Developer</h3>
+      <p>Leading the Android team in building a high-scale fintech application serving over 5 million users. Architected migration from legacy Java codebase to Kotlin with Jetpack Compose, reducing crash rate by 40% and improving app launch time by 60%.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Kotlin</span>
+        <span class="timeline-tag">Jetpack Compose</span>
+        <span class="timeline-tag">Hilt</span>
+        <span class="timeline-tag">MVVM</span>
+        <span class="timeline-tag">Coroutines</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-company">Product Startup</span>
+        <span class="timeline-period">2019 – 2022</span>
+      </div>
+      <h3>Android Developer</h3>
+      <p>Developed and maintained an e-commerce Android app with 2M+ downloads on the Play Store. Implemented offline-first architecture using Room and WorkManager, and integrated multiple payment gateways including Razorpay and PayTM.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Kotlin</span>
+        <span class="timeline-tag">Room</span>
+        <span class="timeline-tag">Retrofit</span>
+        <span class="timeline-tag">Firebase</span>
+        <span class="timeline-tag">RxJava</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-company">Software Services Co.</span>
+        <span class="timeline-period">2017 – 2019</span>
+      </div>
+      <h3>Android Developer</h3>
+      <p>Built Android applications for international clients across health tech and logistics. Worked closely with cross-functional teams to deliver 10+ apps from concept to Play Store launch, each meeting strict performance and accessibility standards.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Java</span>
+        <span class="timeline-tag">Kotlin</span>
+        <span class="timeline-tag">Dagger 2</span>
+        <span class="timeline-tag">MVP</span>
+        <span class="timeline-tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-company">IT Company</span>
+        <span class="timeline-period">2016 – 2017</span>
+      </div>
+      <h3>Junior Android Developer</h3>
+      <p>Started career building internal enterprise Android tools. Gained strong fundamentals in the Android lifecycle, custom views, and SQLite database management.</p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Java</span>
+        <span class="timeline-tag">SQLite</span>
+        <span class="timeline-tag">Android SDK</span>
+        <span class="timeline-tag">XML Layouts</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">Featured Projects</div>
+  <p class="section-desc">A selection of apps I've built or significantly contributed to.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">💳</div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗</a>
+        </div>
+      </div>
+      <h3>FinPay — Digital Wallet App</h3>
+      <p>A feature-rich digital payment app with UPI, bill payments, and investment tracking. Serves 5M+ users with 4.6★ rating on Play Store. Built with Kotlin, Compose, and Clean Architecture.</p>
+      <div class="project-tags">
+        <span class="project-tag">Kotlin</span>
+        <span class="project-tag">Jetpack Compose</span>
+        <span class="project-tag">Hilt</span>
+        <span class="project-tag">Biometric Auth</span>
+        <span class="project-tag">MVVM</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🛒</div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗</a>
+        </div>
+      </div>
+      <h3>ShopLite — E-commerce Platform</h3>
+      <p>An offline-first shopping app with real-time inventory sync, AR-based product preview, and multi-language support across 6 Indian languages. 2M+ downloads.</p>
+      <div class="project-tags">
+        <span class="project-tag">Kotlin</span>
+        <span class="project-tag">Room</span>
+        <span class="project-tag">Paging 3</span>
+        <span class="project-tag">ARCore</span>
+        <span class="project-tag">Firebase</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🏥</div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗</a>
+        </div>
+      </div>
+      <h3>MedConnect — Healthcare App</h3>
+      <p>Telemedicine platform connecting patients with doctors via real-time video calls, appointment scheduling, and digital prescriptions. HIPAA-compliant and built for low-bandwidth environments.</p>
+      <div class="project-tags">
+        <span class="project-tag">Kotlin</span>
+        <span class="project-tag">WebRTC</span>
+        <span class="project-tag">WorkManager</span>
+        <span class="project-tag">Agora SDK</span>
+        <span class="project-tag">Retrofit</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📦</div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗</a>
+        </div>
+      </div>
+      <h3>LogiTrack — Fleet Management</h3>
+      <p>Enterprise logistics app for real-time fleet tracking, route optimisation, and delivery management. Used by 200+ fleet operators with Google Maps and geofencing integration.</p>
+      <div class="project-tags">
+        <span class="project-tag">Java / Kotlin</span>
+        <span class="project-tag">Google Maps SDK</span>
+        <span class="project-tag">Background Services</span>
+        <span class="project-tag">BLE</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📚</div>
+        <div class="project-links">
+          <a href="#" class="project-link">↗</a>
+        </div>
+      </div>
+      <h3>LearnX — EdTech Platform</h3>
+      <p>Video-based learning app with adaptive content, offline downloads, quizzes, and progress tracking. Built for Tier 2/3 cities with low-connectivity support using adaptive streaming.</p>
+      <div class="project-tags">
+        <span class="project-tag">Kotlin</span>
+        <span class="project-tag">ExoPlayer</span>
+        <span class="project-tag">Coroutines</span>
+        <span class="project-tag">DataStore</span>
+        <span class="project-tag">Flow</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🔧</div>
+        <div class="project-links">
+          <a href="#" class="project-link" title="GitHub">⌥</a>
+        </div>
+      </div>
+      <h3>Android Utilities Library</h3>
+      <p>An open-source Android utility library with 300+ GitHub stars. Includes extension functions, custom views, and Kotlin delegates that accelerate common Android development tasks.</p>
+      <div class="project-tags">
+        <span class="project-tag">Kotlin</span>
+        <span class="project-tag">Open Source</span>
+        <span class="project-tag">Library</span>
+        <span class="project-tag">KDoc</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-title">Let's build something great together</div>
+      <p>I'm currently open to senior/lead Android roles and freelance projects. If you have an interesting problem to solve or an app to build, I'd love to hear about it.</p>
+
+      <div class="contact-links">
+        <a href="mailto:ranjeet.kumar@email.com" class="contact-link-item">
+          <div class="contact-link-icon">✉</div>
+          <div class="contact-link-info">
+            <small>Email</small>
+            <span>ranjeet.kumar@email.com</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/ranjeetkumar" class="contact-link-item">
+          <div class="contact-link-icon">in</div>
+          <div class="contact-link-info">
+            <small>LinkedIn</small>
+            <span>linkedin.com/in/ranjeetkumar</span>
+          </div>
+        </a>
+        <a href="https://github.com/ranjeetkumar" class="contact-link-item">
+          <div class="contact-link-icon">⌥</div>
+          <div class="contact-link-info">
+            <small>GitHub</small>
+            <span>github.com/ranjeetkumar</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe" />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Project collaboration / Job opportunity" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; text-align:center;" onclick="alert('Thank you! Replace this with your backend/EmailJS integration.')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Ranjeet Kumar</span>. All rights reserved.</p>
+  <p style="font-size:0.82rem; color: var(--text-dim);">Built with ❤️ · Android Developer · India</p>
+</footer>
+
+</body>
+</html>
